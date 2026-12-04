@@ -1,0 +1,265 @@
+:host {
+  display: block;
+}
+
+.page {
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 44px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.intro__title {
+  margin: 10px 0 0;
+  font-size: clamp(40px, 6vw, 56px);
+  letter-spacing: -1.5px;
+}
+
+.intro__lead {
+  margin: 0;
+  max-width: 380px;
+  color: var(--cf-text-muted);
+}
+
+.tiles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 20px;
+}
+
+.tile {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--cf-on-pastel);
+}
+
+.tile__value {
+  font-family: var(--cf-font-display);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tile--sky {
+  background: var(--cf-sky);
+}
+
+.tile--butter {
+  background: var(--cf-butter);
+}
+
+.tile--mint {
+  background: var(--cf-mint);
+}
+
+.tile--pink {
+  background: var(--cf-pink);
+}
+
+.table-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.toolbar__title {
+  margin: 0;
+  font-size: 28px;
+}
+
+.toolbar__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 240px;
+}
+
+.status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-filter {
+  min-height: 44px;
+  padding: 0 14px;
+  border: var(--cf-border);
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-surface);
+  color: var(--cf-text);
+  font: 700 14px var(--cf-font-body);
+  cursor: pointer;
+}
+
+.status-filter--on {
+  background: var(--cf-sky);
+  color: var(--cf-on-pastel);
+  box-shadow: var(--cf-shadow-sm);
+}
+
+.message {
+  margin: 0;
+  min-height: 1.5em;
+  font-weight: 600;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: var(--cf-border);
+  border-radius: var(--cf-radius-button);
+}
+
+.coin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.coin__thumb {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  border: 2px solid var(--cf-line);
+  border-radius: var(--cf-radius-control);
+  object-fit: cover;
+}
+
+.coin__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.coin__link:hover {
+  text-decoration: underline;
+}
+
+.price {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.row--hidden td {
+  color: var(--cf-text-muted);
+}
+
+.actions-cell {
+  text-align: right;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.delete {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 3px solid var(--cf-error-border);
+  border-radius: var(--cf-radius-control);
+  background: var(--cf-error-bg);
+  color: var(--cf-error-text);
+  box-shadow: 3px 3px 0 var(--cf-error-border);
+  cursor: pointer;
+}
+
+.delete:disabled,
+.cf-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--cf-text-muted);
+}
+
+.loading,
+.error p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border: 3px dashed var(--cf-error-border);
+  border-radius: var(--cf-radius-button);
+  background: var(--cf-error-bg);
+  color: var(--cf-error-text);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 28px 16px 48px;
+  }
+
+  .table-card {
+    padding: 16px;
+  }
+
+  .search {
+    width: 100%;
+  }
+}
+
+.table-wrap:focus-visible {
+  outline: 3px solid var(--cf-focus);
+  outline-offset: 3px;
+}

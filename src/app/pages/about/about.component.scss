@@ -1,0 +1,53 @@
+.about {
+  box-sizing: border-box;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 56px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.badge {
+  transform: rotate(-2deg);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 60px);
+  letter-spacing: -1.5px;
+}
+
+.lead {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--cf-text-muted);
+}
+
+.section {
+  align-self: stretch;
+  padding: 24px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 26px;
+}
+
+ul {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.chips {
+  padding: 0;
+  list-style: none;
+  flex-direction: row;
+  flex-wrap: wrap;
+}

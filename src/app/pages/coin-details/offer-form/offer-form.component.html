@@ -1,0 +1,63 @@
+<form class="form" novalidate [formGroup]="form" (ngSubmit)="submit()">
+  <div class="fields">
+    <div class="field field--amount">
+      <label class="cf-label" for="cf-offer-amount">Twoja oferta (zł)</label>
+      <mat-form-field class="cf-field" appearance="outline" subscriptSizing="dynamic">
+        <input
+          #amountInput
+          id="cf-offer-amount"
+          matInput
+          inputmode="decimal"
+          autocomplete="off"
+          formControlName="amount"
+          aria-describedby="cf-offer-amount-hint"
+        />
+        @if (amountError(); as error) {
+          <mat-error>{{ error }}</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="field field--message">
+      <label class="cf-label" for="cf-offer-message">Wiadomość (opcjonalnie)</label>
+      <mat-form-field class="cf-field" appearance="outline" subscriptSizing="dynamic">
+        <input
+          id="cf-offer-message"
+          matInput
+          autocomplete="off"
+          placeholder="Np. odbiór osobisty w Warszawie"
+          formControlName="message"
+          [maxlength]="messageMaxLength"
+        />
+        @if (messageError(); as error) {
+          <mat-error>{{ error }}</mat-error>
+        }
+      </mat-form-field>
+    </div>
+  </div>
+
+  <p class="hint" id="cf-offer-amount-hint">
+    Kwota w złotych, maksymalnie cena wystawienia ({{ formatPln(price()) }}).
+  </p>
+
+  <div class="actions">
+    <button
+      matButton="filled"
+      class="cf-button"
+      type="submit"
+      [disabled]="state().kind === 'sending'"
+    >
+      {{ state().kind === 'sending' ? 'Wysyłanie…' : 'Wyślij ofertę' }}
+    </button>
+  </div>
+
+  <div class="feedback" aria-live="polite">
+    @if (state().kind === 'sent') {
+      <p class="status status--ok" role="status">
+        Oferta kupna wysłana. Odpowiedź sprzedawcy zobaczysz w zakładce Moje oferty.
+      </p>
+    } @else if (failureMessage(); as message) {
+      <p class="status status--error" role="alert">{{ message }}</p>
+    }
+  </div>
+</form>

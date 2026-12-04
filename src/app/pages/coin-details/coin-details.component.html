@@ -1,0 +1,150 @@
+<div class="page">
+  @if (view(); as v) {
+    <nav class="crumbs" aria-label="Okruszki">
+      <a routerLink="/">Katalog</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ v.metal.name }}</span>
+      <span aria-hidden="true">/</span>
+      <span class="crumbs__current" aria-current="page">{{ v.listing.title }}</span>
+    </nav>
+
+    <div class="layout">
+      @defer (on viewport; prefetch on idle) {
+        <app-coin-gallery [images]="v.listing.images" [title]="v.listing.title" />
+      } @placeholder {
+        <figure class="gallery-placeholder">
+          <img
+            class="gallery-placeholder__img"
+            [src]="v.listing.images.obverse"
+            [alt]="v.listing.title + ', awers'"
+            width="800"
+            height="800"
+            fetchpriority="high"
+          />
+        </figure>
+      }
+
+      <section class="info" aria-labelledby="cf-coin-title">
+        <div class="chips">
+          <span class="cf-chip" [class]="'cf-chip--' + v.metal.color">
+            {{ v.metal.name }} · {{ v.metalAndPurity }}
+          </span>
+          <span class="cf-chip">{{ v.listing.country }}</span>
+          <span class="cf-chip" [class]="'cf-chip--' + v.grade.color">{{ v.gradeChip }}</span>
+          @if (v.status) {
+            <span
+              class="cf-chip"
+              [class]="v.listing.status === 'SOLD' ? 'cf-chip--silver' : 'cf-chip--skeleton'"
+              >{{ v.status }}</span
+            >
+          }
+          <app-grade-info [grade]="v.listing.grade" />
+        </div>
+
+        <h1 class="title" id="cf-coin-title">{{ v.listing.title }}</h1>
+        <p class="description">{{ v.listing.description }}</p>
+
+        <div class="cf-card buy">
+          <div class="buy__row">
+            <span class="buy__price">{{ v.price }}</span>
+            <span class="buy__seller">Sprzedawca: {{ v.listing.sellerId }}</span>
+          </div>
+          <div class="buy__actions">
+            @if (store.canOffer()) {
+              <button class="cf-btn cf-btn--accent buy__btn" type="button" (click)="startOffer()">
+                Złóż ofertę
+              </button>
+            }
+            <button
+              class="cf-btn buy__btn"
+              type="button"
+              [class.buy__btn--watched]="store.watched()"
+              [attr.aria-pressed]="store.watched()"
+              [disabled]="store.watchPending()"
+              (click)="store.toggleWatch()"
+            >
+              <svg class="heart" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"
+                />
+              </svg>
+              <span>{{ store.watched() ? 'Obserwujesz' : 'Obserwuj' }}</span>
+            </button>
+          </div>
+          <p class="buy__message" aria-live="polite">{{ store.watchMessage() }}</p>
+        </div>
+
+        <app-bullion-valuation [listing]="v.listing" />
+
+        <dl class="cf-card facts">
+          <div>
+            <dt>Nominał</dt>
+            <dd>{{ v.listing.denomination }}</dd>
+          </div>
+          <div>
+            <dt>Rok</dt>
+            <dd>{{ v.listing.year }}</dd>
+          </div>
+          <div>
+            <dt>Metal i próba</dt>
+            <dd>{{ v.metalAndPurity }}</dd>
+          </div>
+          <div>
+            <dt>Masa</dt>
+            <dd>{{ v.mass }}</dd>
+          </div>
+          <div>
+            <dt>Kraj</dt>
+            <dd>{{ v.listing.country }}</dd>
+          </div>
+          <div>
+            <dt>Stan zachowania</dt>
+            <dd>{{ v.gradeFull }}</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <section class="offer" aria-labelledby="cf-offer-title">
+      <div class="offer__intro">
+        <h2 class="offer__title" id="cf-offer-title">Złóż ofertę</h2>
+        <p class="offer__text">
+          Sprzedawca dostanie powiadomienie i może przyjąć, odrzucić albo zaproponować inną kwotę.
+        </p>
+      </div>
+      <div class="offer__body">
+        @if (store.canOffer()) {
+          <app-offer-form [listingId]="v.listing.id" [price]="v.listing.price" />
+        } @else {
+          <p class="offer__closed">Ta moneta nie przyjmuje już ofert kupna.</p>
+        }
+      </div>
+    </section>
+  } @else if (store.loadError() === 'not-found') {
+    <section class="cf-card state" aria-labelledby="cf-coin-state">
+      <h1 class="state__title" id="cf-coin-state">Nie znaleziono monety</h1>
+      <p>Ta oferta nie istnieje albo została usunięta.</p>
+      <a class="cf-btn cf-btn--primary" routerLink="/">Wróć do katalogu</a>
+    </section>
+  } @else if (store.loadError() === 'failed') {
+    <section class="cf-card state state--error" aria-labelledby="cf-coin-state" role="alert">
+      <h1 class="state__title" id="cf-coin-state">Nie udało się wczytać monety</h1>
+      <p>Sprawdź połączenie i spróbuj ponownie.</p>
+      <button class="cf-btn cf-btn--sm" type="button" (click)="store.reload()">
+        Spróbuj ponownie
+      </button>
+    </section>
+  } @else {
+    <div class="layout" aria-hidden="true">
+      <div class="skeleton skeleton--square"></div>
+      <div class="skeleton-lines">
+        <div class="skeleton skeleton--line skeleton--w35"></div>
+        <div class="skeleton skeleton--title"></div>
+        <div class="skeleton skeleton--line skeleton--w75"></div>
+        <div class="skeleton skeleton--block"></div>
+        <div class="skeleton skeleton--block"></div>
+      </div>
+    </div>
+    <p class="loading" role="status">Wczytywanie monety…</p>
+  }
+</div>

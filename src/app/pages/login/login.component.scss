@@ -1,0 +1,141 @@
+:host {
+  display: block;
+}
+
+.login {
+  box-sizing: border-box;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 56px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(38px, 5vw, 56px);
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+}
+
+.lead {
+  margin: 0;
+  max-width: 560px;
+  color: var(--cf-text-muted);
+}
+
+.lead {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.accounts {
+  width: 100%;
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+  text-align: left;
+  list-style: none;
+  padding: 0;
+}
+
+.accounts__item {
+  display: flex;
+}
+
+.account {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 26px;
+  border: var(--cf-border);
+  border-radius: var(--cf-radius-card);
+  color: var(--cf-on-pastel);
+  box-shadow: var(--cf-shadow-lg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.account:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 var(--cf-line);
+}
+
+.account:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--cf-line);
+}
+
+.account--user {
+  background: var(--cf-mint);
+}
+
+.account--admin {
+  background: var(--cf-sky);
+}
+
+.account__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.account__avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--cf-on-pastel);
+  border-radius: 50%;
+  color-scheme: light;
+  background: var(--cf-surface);
+  font-family: var(--cf-font-display);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.account__name {
+  font-family: var(--cf-font-display);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.account__role {
+  padding: 2px 10px;
+  border: 2px solid var(--cf-on-pastel);
+  border-radius: var(--cf-radius-chip);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.account__cta {
+  font-weight: 700;
+}
+
+.back {
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account {
+    transition: none;
+  }
+
+  .account:hover,
+  .account:active {
+    transform: none;
+  }
+}

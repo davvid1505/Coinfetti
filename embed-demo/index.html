@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coinfetti - widgety na czystym HTML</title>
+    <meta
+      name="description"
+      content="Demo osadzania web componentów Coinfetti (kurs złota NBP i karta monety) na stronie bez frameworka."
+    />
+    <base href="../" />
+    <link rel="icon" type="image/webp" href="coins/coin-19.webp" />
+    <link rel="stylesheet" href="widgets/styles.css" />
+    <link rel="stylesheet" href="embed-demo/demo.css" />
+    <script type="module" src="widgets/main.js"></script>
+    <script type="module" src="embed-demo/demo.js"></script>
+  </head>
+  <body>
+    <main class="demo">
+      <header class="intro">
+        <span class="cf-chip cf-chip--mint">embed-demo</span>
+        <h1>Widgety Coinfetti na czystym HTML</h1>
+        <p>
+          Ta strona nie używa Angulara ani żadnego frameworka. Ładuje tylko bundle elementów
+          (<code>widgets/main.js</code>) i style, a potem używa tagów jak zwykłego HTML. Dane
+          wejściowe idą atrybutami, wyniki wracają jako <code>CustomEvent</code>.
+        </p>
+      </header>
+
+      <section class="cf-card block" aria-labelledby="ticker-heading">
+        <h2 id="ticker-heading">Kurs złota NBP</h2>
+        <pre><code>&lt;coinfetti-gold-ticker variant="pill"&gt;&lt;/coinfetti-gold-ticker&gt;
+&lt;coinfetti-gold-ticker variant="card"&gt;&lt;/coinfetti-gold-ticker&gt;</code></pre>
+        <div class="row">
+          <coinfetti-gold-ticker variant="pill"></coinfetti-gold-ticker>
+          <coinfetti-gold-ticker variant="card"></coinfetti-gold-ticker>
+        </div>
+      </section>
+
+      <section class="cf-card block" aria-labelledby="card-heading">
+        <h2 id="card-heading">Karta monety</h2>
+        <pre><code>&lt;coinfetti-coin-card listing-id="cf-005"&gt;&lt;/coinfetti-coin-card&gt;
+&lt;coinfetti-coin-card listing-id="cf-002" variant="compact"&gt;&lt;/coinfetti-coin-card&gt;</code></pre>
+        <p>
+          Kliknięcie serduszka wysyła <code>coin-watched</code> - strona sama decyduje, co z tym
+          zrobić (tu przełącza atrybut <code>watched</code>). Kliknięcie tytułu wysyła
+          <code>coin-open</code>.
+        </p>
+        <div class="cards">
+          <coinfetti-coin-card listing-id="cf-005"></coinfetti-coin-card>
+          <coinfetti-coin-card listing-id="cf-002" variant="compact"></coinfetti-coin-card>
+        </div>
+      </section>
+
+      <section class="cf-card block" aria-labelledby="log-heading">
+        <h2 id="log-heading">Zdarzenia</h2>
+        <ol class="log" id="log" aria-live="polite"></ol>
+        <p class="hint" id="log-empty">Tu pojawią się zdarzenia z widgetów.</p>
+      </section>
+
+      <p><a href="./">Wróć do aplikacji Coinfetti</a></p>
+    </main>
+  </body>
+</html>

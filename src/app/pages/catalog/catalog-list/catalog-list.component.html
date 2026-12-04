@@ -1,0 +1,207 @@
+<section class="catalog" id="katalog" aria-labelledby="cf-catalog-heading">
+  <div class="head">
+    <h2 class="head__title" id="cf-catalog-heading" tabindex="-1" #heading>Katalog</h2>
+    <div class="head__tools">
+      <span class="count" role="status">{{ statusText() }}</span>
+      <span class="cf-label" id="cf-catalog-sort-label">Sortuj</span>
+      <mat-form-field appearance="outline" class="cf-field sort" subscriptSizing="dynamic">
+        <mat-select
+          aria-labelledby="cf-catalog-sort-label"
+          [formControl]="form.controls.sort"
+          panelWidth="auto"
+        >
+          @for (option of sortOptions; track option.value) {
+            <mat-option [value]="option.value">{{ option.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="filters cf-card" aria-label="Filtry">
+      <form class="filters__form" [formGroup]="form" (ngSubmit)="applyNow()">
+        <div class="field">
+          <label class="cf-label" for="cf-catalog-q">Szukaj</label>
+          <mat-form-field appearance="outline" class="cf-field" subscriptSizing="dynamic">
+            <input
+              matInput
+              id="cf-catalog-q"
+              type="search"
+              formControlName="q"
+              placeholder="Np. dukat, sowa"
+              autocomplete="off"
+            />
+          </mat-form-field>
+        </div>
+
+        <fieldset class="group">
+          <legend class="cf-label group__legend">Metal</legend>
+          <div class="metals">
+            @for (option of metalOptions; track option.label) {
+              @let selected = form.controls.metal.value === option.value;
+              <button
+                type="button"
+                class="metal"
+                [class]="'metal--' + option.color"
+                [class.metal--on]="selected"
+                [attr.aria-pressed]="selected"
+                (click)="selectMetal(option.value)"
+              >
+                {{ option.label }}
+              </button>
+            }
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <span class="cf-label" id="cf-catalog-country-label">Kraj</span>
+          <mat-form-field appearance="outline" class="cf-field" subscriptSizing="dynamic">
+            <mat-select aria-labelledby="cf-catalog-country-label" formControlName="country">
+              <mat-option value="">Wszystkie kraje</mat-option>
+              @for (country of countries; track country) {
+                <mat-option [value]="country">{{ country }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <fieldset class="group">
+          <legend class="cf-label group__legend">Rok emisji</legend>
+          <div class="years">
+            <div class="field">
+              <label class="year__label" for="cf-catalog-year-from">Od</label>
+              <mat-form-field appearance="outline" class="cf-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="cf-catalog-year-from"
+                  formControlName="yearFrom"
+                  inputmode="numeric"
+                  maxlength="4"
+                  placeholder="1800"
+                  autocomplete="off"
+                />
+                <mat-error>Wpisz rok, np. 1925</mat-error>
+              </mat-form-field>
+            </div>
+            <div class="field">
+              <label class="year__label" for="cf-catalog-year-to">Do</label>
+              <mat-form-field appearance="outline" class="cf-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="cf-catalog-year-to"
+                  formControlName="yearTo"
+                  inputmode="numeric"
+                  maxlength="4"
+                  placeholder="2026"
+                  autocomplete="off"
+                />
+                <mat-error>Wpisz rok, np. 1925</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          @if (form.hasError('yearRange')) {
+            <p class="error" role="alert">Rok „od” nie może być późniejszy niż rok „do”.</p>
+          }
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="cf-label group__legend">Stan zachowania</legend>
+          <div class="grades">
+            @for (option of gradeOptions; track option.label) {
+              <label class="grade">
+                <input type="radio" name="grade" formControlName="grade" [value]="option.value" />
+                {{ option.label }}
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <button type="button" class="cf-btn cf-btn--sm clear" (click)="clearFilters()">
+          Wyczyść filtry
+        </button>
+      </form>
+    </aside>
+
+    <div class="results">
+      @if (store.hasError()) {
+        <div class="notice notice--error" role="alert">
+          <p class="notice__title">Nie udało się wczytać monet</p>
+          <p class="notice__text">Coś poszło nie tak po stronie serwera. Reszta strony działa.</p>
+          <button type="button" class="cf-btn cf-btn--sm" (click)="store.reload()">
+            Spróbuj ponownie
+          </button>
+        </div>
+      } @else if (store.isEmpty()) {
+        <div class="notice">
+          <p class="notice__title">Brak monet dla tych filtrów</p>
+          <p class="notice__text">Zmień wyszukiwanie albo wyczyść filtry.</p>
+          <button type="button" class="cf-btn cf-btn--sm" (click)="clearFilters()">
+            Wyczyść filtry
+          </button>
+        </div>
+      } @else {
+        <ul class="grid" [attr.aria-busy]="store.isLoading()">
+          @if (store.isLoading()) {
+            @for (index of skeletons; track index) {
+              <li class="skeleton cf-card" aria-hidden="true">
+                <div class="skeleton__media"></div>
+                <div class="skeleton__body">
+                  <div class="skeleton__line skeleton__line--title"></div>
+                  <div class="skeleton__line skeleton__line--meta"></div>
+                  <div class="skeleton__line skeleton__line--price"></div>
+                </div>
+              </li>
+            }
+          } @else {
+            @for (listing of store.items(); track listing.id) {
+              <li>
+                <app-coin-card
+                  [listing]="listing"
+                  [watched]="isWatched(listing.id)"
+                  (openRequested)="openListing(listing.id)"
+                  (watchRequested)="toggleWatch(listing.id)"
+                />
+              </li>
+            }
+          }
+        </ul>
+
+        @if (store.pageCount() > 1) {
+          <nav class="pagination" aria-label="Paginacja">
+            <button
+              type="button"
+              class="page"
+              aria-label="Poprzednia strona"
+              [disabled]="store.page() === 1"
+              (click)="goToPage(store.page() - 1)"
+            >
+              ←
+            </button>
+            @for (page of pages(); track page) {
+              <button
+                type="button"
+                class="page"
+                [class.page--current]="page === store.page()"
+                [attr.aria-current]="page === store.page() ? 'page' : null"
+                [attr.aria-label]="'Strona ' + page"
+                (click)="goToPage(page)"
+              >
+                {{ page }}
+              </button>
+            }
+            <button
+              type="button"
+              class="page"
+              aria-label="Następna strona"
+              [disabled]="store.page() === store.pageCount()"
+              (click)="goToPage(store.page() + 1)"
+            >
+              →
+            </button>
+          </nav>
+        }
+      }
+    </div>
+  </div>
+</section>

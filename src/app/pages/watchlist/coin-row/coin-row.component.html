@@ -1,0 +1,23 @@
+<article class="row cf-card">
+  <img class="thumb" [src]="row().listing.images.obverse" alt="" width="80" height="80" />
+  <div class="info">
+    <h3 class="title">
+      <a class="title__link" [routerLink]="link()">{{ row().listing.title }}</a>
+    </h3>
+    <p class="meta">{{ row().meta }}</p>
+  </div>
+  <span class="cf-chip status" [class]="'cf-chip--' + row().status.chip">{{
+    row().status.label
+  }}</span>
+  <span class="price">{{ row().price }}</span>
+  @if (row().removable) {
+    <button
+      class="remove"
+      type="button"
+      [attr.aria-label]="'Przestań obserwować: ' + row().listing.title"
+      (click)="remove.emit()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  }
+</article>

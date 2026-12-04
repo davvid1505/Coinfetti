@@ -1,0 +1,47 @@
+<div class="head">
+  <h2 class="title" id="cf-grade-scale-title">Stany zachowania monet</h2>
+  <button matIconButton class="cf-icon-button" type="button" mat-dialog-close aria-label="Zamknij">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<p class="intro">
+  W Polsce stan monety obiegowej opisuje się skalą od I (najlepszy) w dół. W nawiasie odpowiednik
+  używany na świecie.
+</p>
+
+<ul class="scale">
+  @for (grade of grades; track grade.code) {
+    <li
+      class="grade"
+      [class]="'grade--' + grade.color"
+      [class.grade--current]="grade.code === data.current"
+    >
+      <span class="grade__badge">{{ grade.code }}</span>
+      <div class="grade__text">
+        <p class="grade__name">
+          {{ grade.name }} <span class="grade__intl">({{ grade.intl }})</span>
+          @if (grade.code === data.current) {
+            <span class="sr-only">, {{ data.selectable ? 'wybrany' : 'stan tej monety' }}</span>
+          }
+        </p>
+        <p class="grade__desc">{{ grade.description }}</p>
+      </div>
+      @if (data.selectable) {
+        <button
+          class="cf-btn cf-btn--sm"
+          type="button"
+          [attr.aria-label]="'Wybierz stan ' + grade.code + ', ' + grade.short"
+          (click)="pick(grade.code)"
+        >
+          Wybierz
+        </button>
+      }
+    </li>
+  }
+</ul>
+
+<p class="note">
+  Monety bite stemplem lustrzanym (L) mają osobną skalę: L, L/L i L-. Opracowano na podstawie
+  poradnika StoneX Bullion.
+</p>

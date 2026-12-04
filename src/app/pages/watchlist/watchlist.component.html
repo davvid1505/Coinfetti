@@ -1,0 +1,83 @@
+<section class="page" aria-labelledby="cf-watchlist-heading">
+  <header class="intro">
+    <h1 class="intro__title" id="cf-watchlist-heading">Moje Coinfetti</h1>
+    <p class="intro__lead">Obserwowane monety, Twoje oferty kupna i monety, które wystawiasz.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Sekcje">
+    @for (tab of tabs; track tab.id; let index = $index) {
+      @let active = tab.id === selected();
+      <button
+        #tabButton
+        class="tab"
+        type="button"
+        role="tab"
+        [id]="'cf-watchlist-tab-' + tab.id"
+        [class]="'tab--' + tab.color"
+        [class.tab--active]="active"
+        [attr.aria-selected]="active"
+        aria-controls="cf-watchlist-panel"
+        [tabIndex]="active ? 0 : -1"
+        (click)="select(tab.id)"
+        (keydown)="onTabKeydown($event, index)"
+      >
+        {{ tab.label }}
+        <span class="tab__count" aria-hidden="true">{{ rows()[tab.id].length }}</span>
+        <span class="sr-only">({{ rows()[tab.id].length }})</span>
+      </button>
+    }
+  </div>
+
+  <div class="layout">
+    @let current = panel();
+    <section
+      class="panel"
+      id="cf-watchlist-panel"
+      role="tabpanel"
+      tabindex="0"
+      [attr.aria-labelledby]="'cf-watchlist-tab-' + current.tab"
+    >
+      <p class="sr-only" aria-live="polite">{{ store.message() }}</p>
+      @if (current.loading && !current.rows.length) {
+        <p class="state" role="status">Wczytywanie…</p>
+      } @else if (current.failed) {
+        <div class="state state--error cf-card" role="alert">
+          <p>Nie udało się wczytać listy.</p>
+          <button class="cf-btn cf-btn--sm" type="button" (click)="store.reload()">
+            Spróbuj ponownie
+          </button>
+        </div>
+      } @else if (!current.rows.length) {
+        <div class="empty cf-card">
+          <img class="empty__coin" src="coins/coin-19.webp" alt="" width="96" height="96" />
+          <p class="empty__title">Nic tu jeszcze nie ma</p>
+          <p class="empty__text">{{ current.empty.text }}</p>
+          <a class="cf-btn cf-btn--primary" [routerLink]="current.empty.path">{{
+            current.empty.action
+          }}</a>
+        </div>
+      } @else {
+        <ul class="list">
+          @for (row of current.rows; track row.key) {
+            <li>
+              <app-coin-row [row]="row" (remove)="store.unwatch(row)" />
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <aside class="aside" aria-label="Panel boczny">
+      <app-gold-ticker variant="card" />
+      <div class="legend cf-card">
+        <h2 class="legend__title">Statusy ofert</h2>
+        <ul class="legend__list">
+          <li><span class="dot dot--surface" aria-hidden="true"></span>Oczekuje na odpowiedź</li>
+          <li><span class="dot dot--peach" aria-hidden="true"></span>Kontroferta</li>
+          <li><span class="dot dot--mint" aria-hidden="true"></span>Przyjęta / aktywna</li>
+          <li><span class="dot dot--error" aria-hidden="true"></span>Odrzucona</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>

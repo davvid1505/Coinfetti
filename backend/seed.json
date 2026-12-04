@@ -1,0 +1,717 @@
+{
+  "listings": [
+    {
+      "id": "cf-001",
+      "title": "1 Dukat „Słońce”",
+      "country": "Republika Coinfetti",
+      "year": 1925,
+      "denomination": "1 dukat",
+      "metal": "AU",
+      "purity": 900,
+      "massG": 3.49,
+      "grade": "II",
+      "price": 1290,
+      "description": "Klasyczny dukat z promienistym słońcem. Minimalne ślady obiegu widoczne z bliska, połysk menniczy zachowany w tle.",
+      "images": {
+        "obverse": "coins/coin-01.webp",
+        "reverse": "coins/coin-13.webp"
+      },
+      "sellerId": "user2",
+      "status": "ACTIVE",
+      "fineMetalG": 3.14,
+      "createdAt": "2026-10-25T15:52:51.416Z"
+    },
+    {
+      "id": "cf-002",
+      "title": "5 Złotych „Wieniec”",
+      "country": "Republika Coinfetti",
+      "year": 1934,
+      "denomination": "5 złotych",
+      "metal": "AG",
+      "purity": 750,
+      "massG": 11,
+      "grade": "III",
+      "price": 169,
+      "description": "Popularna piątka z wieńcem laurowym. Przetarte najwyższe partie rysunku, rant czytelny.",
+      "images": {
+        "obverse": "coins/coin-02.webp",
+        "reverse": "coins/coin-16.webp"
+      },
+      "sellerId": "user1",
+      "status": "ACTIVE",
+      "fineMetalG": 8.25,
+      "createdAt": "2026-11-04T15:52:51.416Z"
+    },
+    {
+      "id": "cf-003",
+      "title": "Denar Królewski",
+      "country": "Królestwo Konfetti",
+      "year": 1923,
+      "denomination": "1 denar",
+      "metal": "CU",
+      "purity": 950,
+      "massG": 4,
+      "grade": "IV",
+      "price": 45,
+      "description": "Miedziany denar z koroną. Długi obieg, ciemna patyna, napisy w pełni czytelne.",
+      "images": {
+        "obverse": "coins/coin-03.webp",
+        "reverse": "coins/coin-05.webp"
+      },
+      "sellerId": "numizmatyk-ola",
+      "status": "ACTIVE",
+      "fineMetalG": 3.8,
+      "createdAt": "2026-11-09T15:52:51.416Z"
+    },
+    {
+      "id": "cf-004",
+      "title": "5 Guldenów „Żaglowiec”",
+      "country": "Wolne Miasto Konfetti",
+      "year": 1932,
+      "denomination": "5 guldenów",
+      "metal": "AG",
+      "purity": 500,
+      "massG": 15,
+      "grade": "II",
+      "price": 420,
+      "description": "Żaglowiec na falach - jedna z najładniejszych monet Wolnego Miasta. Ślady krótkiego obiegu.",
+      "images": {
+        "obverse": "coins/coin-04.webp",
+        "reverse": "coins/coin-07.webp"
+      },
+      "sellerId": "mennica-marta",
+      "status": "ACTIVE",
+      "fineMetalG": 7.5,
+      "createdAt": "2026-12-01T15:52:51.416Z"
+    },
+    {
+      "id": "cf-005",
+      "title": "½ Dukata „Sowa”",
+      "country": "Republika Coinfetti",
+      "year": 2026,
+      "denomination": "½ dukata",
+      "metal": "AU",
+      "purity": 999,
+      "massG": 15.55,
+      "grade": "I",
+      "price": 7490,
+      "description": "Tegoroczna emisja kolekcjonerska z sową Akademii Coinfetti. Stan menniczy, w kapslu.",
+      "images": {
+        "obverse": "coins/coin-10.webp",
+        "reverse": "coins/coin-19.webp"
+      },
+      "sellerId": "mennica-marta",
+      "status": "ACTIVE",
+      "fineMetalG": 15.53,
+      "createdAt": "2026-12-03T15:52:51.416Z"
+    },
+    {
+      "id": "cf-006",
+      "title": "1 Uncja „Jaskółka”",
+      "country": "Republika Coinfetti",
+      "year": 2024,
+      "denomination": "1 uncja",
+      "metal": "AG",
+      "purity": 999,
+      "massG": 31.1,
+      "grade": "L",
+      "price": 189,
+      "description": "Uncjowa moneta bulionowa bita stemplem lustrzanym. Lustrzane tło, matowy rysunek.",
+      "images": {
+        "obverse": "coins/coin-18.webp",
+        "reverse": "coins/coin-09.webp"
+      },
+      "sellerId": "user1",
+      "status": "ACTIVE",
+      "fineMetalG": 31.07,
+      "createdAt": "2026-11-29T15:52:51.416Z"
+    },
+    {
+      "id": "cf-007",
+      "title": "3 Grosze „Baszta”",
+      "country": "Księstwo Mennicze",
+      "year": 1867,
+      "denomination": "3 grosze",
+      "metal": "CU",
+      "purity": 950,
+      "massG": 3.2,
+      "grade": "V",
+      "price": 85,
+      "description": "Najstarsza moneta Księstwa w katalogu. Mocno zużyta, data słabo czytelna.",
+      "images": {
+        "obverse": "coins/coin-05.webp",
+        "reverse": "coins/coin-12.webp"
+      },
+      "sellerId": "user2",
+      "status": "ACTIVE",
+      "fineMetalG": 3.04,
+      "createdAt": "2026-10-05T15:52:51.416Z"
+    },
+    {
+      "id": "cf-008",
+      "title": "10 Złotych „Kłosy”",
+      "country": "Republika Coinfetti",
+      "year": 1979,
+      "denomination": "10 złotych",
+      "metal": "AU",
+      "purity": 900,
+      "massG": 6.45,
+      "grade": "I",
+      "price": 3150,
+      "description": "Złota dziesiątka z kłosami zbóż. Nigdy nie była w obiegu.",
+      "images": {
+        "obverse": "coins/coin-06.webp",
+        "reverse": "coins/coin-17.webp"
+      },
+      "sellerId": "numizmatyk-ola",
+      "status": "ACTIVE",
+      "fineMetalG": 5.81,
+      "createdAt": "2026-11-22T15:52:51.416Z"
+    },
+    {
+      "id": "cf-009",
+      "title": "2 Złote „Kotwica”",
+      "country": "Wolne Miasto Konfetti",
+      "year": 1936,
+      "denomination": "2 złote",
+      "metal": "AG",
+      "purity": 750,
+      "massG": 4.4,
+      "grade": "III",
+      "price": 95,
+      "description": "Portowa dwójka z kotwicą. Drobne rysy w polu monety.",
+      "images": {
+        "obverse": "coins/coin-07.webp",
+        "reverse": "coins/coin-11.webp"
+      },
+      "sellerId": "user2",
+      "status": "ACTIVE",
+      "fineMetalG": 3.3,
+      "createdAt": "2026-11-16T15:52:51.416Z"
+    },
+    {
+      "id": "cf-010",
+      "title": "50 Groszy „Dąb”",
+      "country": "Republika Coinfetti",
+      "year": 1949,
+      "denomination": "50 groszy",
+      "metal": "CU",
+      "purity": 950,
+      "massG": 5,
+      "grade": "IV",
+      "price": 25,
+      "description": "Powojenna pięćdziesiątka z dębem. Typowy egzemplarz obiegowy.",
+      "images": {
+        "obverse": "coins/coin-08.webp",
+        "reverse": "coins/coin-20.webp"
+      },
+      "sellerId": "user1",
+      "status": "ACTIVE",
+      "fineMetalG": 4.75,
+      "createdAt": "2026-11-25T15:52:51.416Z"
+    },
+    {
+      "id": "cf-011",
+      "title": "20 Złotych „Latarnia”",
+      "country": "Republika Coinfetti",
+      "year": 2008,
+      "denomination": "20 złotych",
+      "metal": "AG",
+      "purity": 925,
+      "massG": 28.28,
+      "grade": "L",
+      "price": 245,
+      "description": "Kolekcjonerska dwudziestka z latarnią morską, stempel lustrzany, z certyfikatem.",
+      "images": {
+        "obverse": "coins/coin-09.webp",
+        "reverse": "coins/coin-04.webp"
+      },
+      "sellerId": "mennica-marta",
+      "status": "ACTIVE",
+      "fineMetalG": 26.16,
+      "createdAt": "2026-12-02T15:52:51.416Z"
+    },
+    {
+      "id": "cf-012",
+      "title": "1 Talar „Klucz”",
+      "country": "Księstwo Mennicze",
+      "year": 1888,
+      "denomination": "1 talar",
+      "metal": "AU",
+      "purity": 986,
+      "massG": 3.49,
+      "grade": "II",
+      "price": 1650,
+      "description": "Złoty talar ze skarbca Księstwa. Piękny, równy połysk.",
+      "images": {
+        "obverse": "coins/coin-13.webp",
+        "reverse": "coins/coin-01.webp"
+      },
+      "sellerId": "user2",
+      "status": "SOLD",
+      "fineMetalG": 3.44,
+      "createdAt": "2026-09-05T15:52:51.416Z"
+    },
+    {
+      "id": "cf-013",
+      "title": "1 Złoty „Ryba”",
+      "country": "Wolne Miasto Konfetti",
+      "year": 1958,
+      "denomination": "1 złoty",
+      "metal": "AG",
+      "purity": 500,
+      "massG": 5,
+      "grade": "IV",
+      "price": 39,
+      "description": "Złotówka z rybą i bąbelkami. Wyraźne ślady długiego obiegu.",
+      "images": {
+        "obverse": "coins/coin-11.webp",
+        "reverse": "coins/coin-14.webp"
+      },
+      "sellerId": "numizmatyk-ola",
+      "status": "ACTIVE",
+      "fineMetalG": 2.5,
+      "createdAt": "2026-11-19T15:52:51.416Z"
+    },
+    {
+      "id": "cf-014",
+      "title": "2 Grosze „Góry”",
+      "country": "Księstwo Mennicze",
+      "year": 1997,
+      "denomination": "2 grosze",
+      "metal": "CU",
+      "purity": 950,
+      "massG": 2.1,
+      "grade": "I",
+      "price": 12,
+      "description": "Dwugroszówka z górami prosto z worka menniczego.",
+      "images": {
+        "obverse": "coins/coin-12.webp",
+        "reverse": "coins/coin-15.webp"
+      },
+      "sellerId": "admin1",
+      "status": "ACTIVE",
+      "fineMetalG": 2,
+      "createdAt": "2026-11-28T15:52:51.416Z"
+    },
+    {
+      "id": "cf-015",
+      "title": "1 Gwiazda „Róża wiatrów”",
+      "country": "Królestwo Konfetti",
+      "year": 1921,
+      "denomination": "1 gwiazda",
+      "metal": "AG",
+      "purity": 900,
+      "massG": 10,
+      "grade": "III",
+      "price": 310,
+      "description": "Rzadka moneta z różą wiatrów. Przetarte promienie gwiazdy.",
+      "images": {
+        "obverse": "coins/coin-14.webp",
+        "reverse": "coins/coin-02.webp"
+      },
+      "sellerId": "mennica-marta",
+      "status": "HIDDEN",
+      "fineMetalG": 9,
+      "createdAt": "2026-11-14T15:52:51.416Z"
+    },
+    {
+      "id": "cf-016",
+      "title": "5 Groszy „Pszczoła”",
+      "country": "Republika Coinfetti",
+      "year": 2015,
+      "denomination": "5 groszy",
+      "metal": "CU",
+      "purity": 950,
+      "massG": 2.59,
+      "grade": "I",
+      "price": 18,
+      "description": "Piątka z pszczołą, zachowany czerwony połysk miedzi.",
+      "images": {
+        "obverse": "coins/coin-15.webp",
+        "reverse": "coins/coin-03.webp"
+      },
+      "sellerId": "user1",
+      "status": "ACTIVE",
+      "fineMetalG": 2.46,
+      "createdAt": "2026-11-30T15:52:51.416Z"
+    },
+    {
+      "id": "cf-017",
+      "title": "10 Złotych „Orzeł”",
+      "country": "Republika Coinfetti",
+      "year": 1925,
+      "denomination": "10 złotych",
+      "metal": "AG",
+      "purity": 750,
+      "massG": 22,
+      "grade": "II",
+      "price": 560,
+      "description": "Duża srebrna dziesiątka z orłem w locie. Minimalne ślady obiegu.",
+      "images": {
+        "obverse": "coins/coin-16.webp",
+        "reverse": "coins/coin-07.webp"
+      },
+      "sellerId": "user2",
+      "status": "ACTIVE",
+      "fineMetalG": 16.5,
+      "createdAt": "2026-10-30T15:52:51.416Z"
+    },
+    {
+      "id": "cf-018",
+      "title": "2 Dukaty „Paproć”",
+      "country": "Królestwo Konfetti",
+      "year": 1817,
+      "denomination": "2 dukaty",
+      "metal": "AU",
+      "purity": 986,
+      "massG": 6.98,
+      "grade": "III",
+      "price": 5900,
+      "description": "Dwudukatówka z liściem paproci. Ślady obiegu, drobne rysy na rewersie.",
+      "images": {
+        "obverse": "coins/coin-17.webp",
+        "reverse": "coins/coin-06.webp"
+      },
+      "sellerId": "numizmatyk-ola",
+      "status": "ACTIVE",
+      "fineMetalG": 6.88,
+      "createdAt": "2026-10-20T15:52:51.416Z"
+    },
+    {
+      "id": "cf-019",
+      "title": "1 Coinfetti „Konfetti”",
+      "country": "Republika Coinfetti",
+      "year": 2026,
+      "denomination": "1 coinfetti",
+      "metal": "AU",
+      "purity": 999,
+      "massG": 7.78,
+      "grade": "L",
+      "price": 3990,
+      "description": "Moneta-maskotka Coinfetti z deszczem konfetti. Stempel lustrzany, nakład 500 sztuk.",
+      "images": {
+        "obverse": "coins/coin-19.webp",
+        "reverse": "coins/coin-10.webp"
+      },
+      "sellerId": "admin1",
+      "status": "ACTIVE",
+      "fineMetalG": 7.77,
+      "createdAt": "2026-12-04T15:52:51.416Z"
+    },
+    {
+      "id": "cf-020",
+      "title": "10 Groszy „Kwiat”",
+      "country": "Republika Coinfetti",
+      "year": 1966,
+      "denomination": "10 groszy",
+      "metal": "CU",
+      "purity": 950,
+      "massG": 6,
+      "grade": "III",
+      "price": 55,
+      "description": "Moneta pamiątkowa z kwiatem. Lekko przetarty rysunek płatków.",
+      "images": {
+        "obverse": "coins/coin-20.webp",
+        "reverse": "coins/coin-08.webp"
+      },
+      "sellerId": "mennica-marta",
+      "status": "ACTIVE",
+      "fineMetalG": 5.7,
+      "createdAt": "2026-11-12T15:52:51.416Z"
+    },
+    {
+      "id": "cf-021",
+      "title": "1 Dukat „Słońce”",
+      "country": "Republika Coinfetti",
+      "year": 1926,
+      "denomination": "1 dukat",
+      "metal": "AU",
+      "purity": 900,
+      "massG": 3.49,
+      "grade": "IV",
+      "price": 1150,
+      "description": "Drugi rocznik dukata ze słońcem. Wyraźnie obiegowy, ale napisy czytelne.",
+      "images": {
+        "obverse": "coins/coin-01.webp",
+        "reverse": "coins/coin-06.webp"
+      },
+      "sellerId": "mennica-marta",
+      "status": "ACTIVE",
+      "fineMetalG": 3.14,
+      "createdAt": "2026-10-15T15:52:51.416Z"
+    },
+    {
+      "id": "cf-022",
+      "title": "5 Guldenów „Żaglowiec”",
+      "country": "Wolne Miasto Konfetti",
+      "year": 1935,
+      "denomination": "5 guldenów",
+      "metal": "AG",
+      "purity": 500,
+      "massG": 15,
+      "grade": "IV",
+      "price": 260,
+      "description": "Późniejszy rocznik żaglowca. Mocno przetarte żagle.",
+      "images": {
+        "obverse": "coins/coin-04.webp",
+        "reverse": "coins/coin-18.webp"
+      },
+      "sellerId": "numizmatyk-ola",
+      "status": "SOLD",
+      "fineMetalG": 7.5,
+      "createdAt": "2026-09-25T15:52:51.416Z"
+    },
+    {
+      "id": "cf-023",
+      "title": "Denar Królewski",
+      "country": "Królestwo Konfetti",
+      "year": 1931,
+      "denomination": "1 denar",
+      "metal": "CU",
+      "purity": 950,
+      "massG": 4,
+      "grade": "V",
+      "price": 30,
+      "description": "Mocno zużyty denar, część legendy nieczytelna.",
+      "images": {
+        "obverse": "coins/coin-03.webp",
+        "reverse": "coins/coin-08.webp"
+      },
+      "sellerId": "user1",
+      "status": "HIDDEN",
+      "fineMetalG": 3.8,
+      "createdAt": "2026-11-06T15:52:51.416Z"
+    },
+    {
+      "id": "cf-024",
+      "title": "2 Złote „Kotwica”",
+      "country": "Wolne Miasto Konfetti",
+      "year": 1938,
+      "denomination": "2 złote",
+      "metal": "AG",
+      "purity": 750,
+      "massG": 4.4,
+      "grade": "II",
+      "price": 140,
+      "description": "Ostatni rocznik dwójki z kotwicą, bardzo ładny egzemplarz.",
+      "images": {
+        "obverse": "coins/coin-07.webp",
+        "reverse": "coins/coin-02.webp"
+      },
+      "sellerId": "mennica-marta",
+      "status": "ACTIVE",
+      "fineMetalG": 3.3,
+      "createdAt": "2026-11-27T15:52:51.416Z"
+    },
+    {
+      "id": "cf-025",
+      "title": "½ Dukata „Sowa”",
+      "country": "Republika Coinfetti",
+      "year": 2025,
+      "denomination": "½ dukata",
+      "metal": "AU",
+      "purity": 999,
+      "massG": 15.55,
+      "grade": "L",
+      "price": 7990,
+      "description": "Pierwszy rocznik sowy w wersji lustrzanej, oryginalne etui.",
+      "images": {
+        "obverse": "coins/coin-10.webp",
+        "reverse": "coins/coin-13.webp"
+      },
+      "sellerId": "user2",
+      "status": "ACTIVE",
+      "fineMetalG": 15.53,
+      "createdAt": "2026-11-24T15:52:51.416Z"
+    },
+    {
+      "id": "cf-026",
+      "title": "20 Złotych „Latarnia”",
+      "country": "Republika Coinfetti",
+      "year": 2010,
+      "denomination": "20 złotych",
+      "metal": "AG",
+      "purity": 925,
+      "massG": 28.28,
+      "grade": "I",
+      "price": 210,
+      "description": "Wersja obiegowa latarni, stan menniczy.",
+      "images": {
+        "obverse": "coins/coin-09.webp",
+        "reverse": "coins/coin-11.webp"
+      },
+      "sellerId": "user2",
+      "status": "HIDDEN",
+      "fineMetalG": 26.16,
+      "createdAt": "2026-11-20T15:52:51.416Z"
+    },
+    {
+      "id": "cf-027",
+      "title": "50 Groszy „Dąb”",
+      "country": "Republika Coinfetti",
+      "year": 1957,
+      "denomination": "50 groszy",
+      "metal": "CU",
+      "purity": 950,
+      "massG": 5,
+      "grade": "III",
+      "price": 22,
+      "description": "Pięćdziesiątka z dębem z późniejszej emisji.",
+      "images": {
+        "obverse": "coins/coin-08.webp",
+        "reverse": "coins/coin-12.webp"
+      },
+      "sellerId": "numizmatyk-ola",
+      "status": "ACTIVE",
+      "fineMetalG": 4.75,
+      "createdAt": "2026-11-01T15:52:51.416Z"
+    },
+    {
+      "id": "cf-028",
+      "title": "10 Złotych „Kłosy”",
+      "country": "Republika Coinfetti",
+      "year": 1981,
+      "denomination": "10 złotych",
+      "metal": "AU",
+      "purity": 900,
+      "massG": 6.45,
+      "grade": "II",
+      "price": 2990,
+      "description": "Kłosy z rocznika 1981, minimalne ślady obiegu.",
+      "images": {
+        "obverse": "coins/coin-06.webp",
+        "reverse": "coins/coin-19.webp"
+      },
+      "sellerId": "user1",
+      "status": "SOLD",
+      "fineMetalG": 5.81,
+      "createdAt": "2026-09-15T15:52:51.416Z"
+    },
+    {
+      "id": "cf-029",
+      "title": "1 Złoty „Ryba”",
+      "country": "Wolne Miasto Konfetti",
+      "year": 1965,
+      "denomination": "1 złoty",
+      "metal": "AG",
+      "purity": 500,
+      "massG": 5,
+      "grade": "I",
+      "price": 79,
+      "description": "Złotówka z rybą w stanie menniczym - trudna do znalezienia.",
+      "images": {
+        "obverse": "coins/coin-11.webp",
+        "reverse": "coins/coin-16.webp"
+      },
+      "sellerId": "admin1",
+      "status": "ACTIVE",
+      "fineMetalG": 2.5,
+      "createdAt": "2026-11-23T15:52:51.416Z"
+    },
+    {
+      "id": "cf-030",
+      "title": "3 Grosze „Baszta”",
+      "country": "Księstwo Mennicze",
+      "year": 1870,
+      "denomination": "3 grosze",
+      "metal": "CU",
+      "purity": 950,
+      "massG": 3.2,
+      "grade": "III",
+      "price": 120,
+      "description": "Baszta z rocznika 1870, rzadszy wariant z kropką pod datą.",
+      "images": {
+        "obverse": "coins/coin-05.webp",
+        "reverse": "coins/coin-20.webp"
+      },
+      "sellerId": "mennica-marta",
+      "status": "ACTIVE",
+      "fineMetalG": 3.04,
+      "createdAt": "2026-12-02T15:52:51.416Z"
+    }
+  ],
+  "offers": [
+    {
+      "id": "of-001",
+      "listingId": "cf-004",
+      "buyerId": "user1",
+      "amount": 380,
+      "message": "Czy przyjmie Pan/Pani 380 zł? Odbiór osobisty możliwy.",
+      "status": "PENDING",
+      "createdAt": "2026-12-02T15:52:51.417Z"
+    },
+    {
+      "id": "of-002",
+      "listingId": "cf-008",
+      "buyerId": "user1",
+      "amount": 2900,
+      "message": "Proponuję 2900 zł, płatność od ręki.",
+      "status": "COUNTERED",
+      "counterAmount": 3050,
+      "createdAt": "2026-11-29T15:52:51.417Z"
+    },
+    {
+      "id": "of-003",
+      "listingId": "cf-017",
+      "buyerId": "user1",
+      "amount": 520,
+      "message": "Brakuje mi tej monety do kompletu.",
+      "status": "ACCEPTED",
+      "createdAt": "2026-11-26T15:52:51.417Z"
+    },
+    {
+      "id": "of-004",
+      "listingId": "cf-018",
+      "buyerId": "user1",
+      "amount": 5000,
+      "message": "Czy 5000 zł wchodzi w grę?",
+      "status": "REJECTED",
+      "createdAt": "2026-11-22T15:52:51.417Z"
+    },
+    {
+      "id": "of-005",
+      "listingId": "cf-002",
+      "buyerId": "user2",
+      "amount": 150,
+      "message": "Dzień dobry, czy 150 zł będzie OK?",
+      "status": "PENDING",
+      "createdAt": "2026-12-03T15:52:51.417Z"
+    },
+    {
+      "id": "of-006",
+      "listingId": "cf-006",
+      "buyerId": "numizmatyk-ola",
+      "amount": 175,
+      "message": "Proponuję 175 zł z wysyłką.",
+      "status": "PENDING",
+      "createdAt": "2026-12-01T15:52:51.417Z"
+    }
+  ],
+  "watchlist": [
+    {
+      "id": "wl-001",
+      "userId": "user1",
+      "listingId": "cf-001",
+      "addedAt": "2026-11-28T15:52:51.417Z"
+    },
+    {
+      "id": "wl-002",
+      "userId": "user1",
+      "listingId": "cf-005",
+      "addedAt": "2026-12-03T15:52:51.417Z"
+    },
+    {
+      "id": "wl-003",
+      "userId": "user1",
+      "listingId": "cf-011",
+      "addedAt": "2026-12-02T15:52:51.417Z"
+    },
+    {
+      "id": "wl-004",
+      "userId": "user1",
+      "listingId": "cf-018",
+      "addedAt": "2026-11-24T15:52:51.417Z"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  border: var(--cf-border);
+  border-radius: var(--cf-radius-control);
+  background: var(--cf-butter);
+  color: var(--cf-on-pastel);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 16px;
+}

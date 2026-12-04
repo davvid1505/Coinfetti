@@ -1,0 +1,104 @@
+@use '../step';
+
+.fine {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border: var(--cf-border);
+  border-radius: var(--cf-radius-button);
+  background: var(--cf-mint);
+  color: var(--cf-on-pastel);
+}
+
+.fine__label {
+  font-weight: 700;
+}
+
+.fine__value {
+  font-family: var(--cf-font-display);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.grades {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grades__legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.grades__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.grade {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: var(--cf-border);
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-surface);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.grade:has(.grade__input:checked) {
+  background: var(--grade-color);
+  color: var(--cf-on-pastel);
+  box-shadow: var(--cf-shadow-sm);
+}
+
+.grade:has(.grade__input:focus-visible) {
+  outline: 3px solid var(--cf-focus);
+  outline-offset: 3px;
+}
+
+.grade__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.grade--mint {
+  --grade-color: var(--cf-mint);
+}
+
+.grade--sky {
+  --grade-color: var(--cf-sky);
+}
+
+.grade--lavender {
+  --grade-color: var(--cf-lavender);
+}
+
+.grade--butter {
+  --grade-color: var(--cf-butter);
+}
+
+.grade--peach {
+  --grade-color: var(--cf-peach);
+}
+
+.grade--pink {
+  --grade-color: var(--cf-pink);
+}

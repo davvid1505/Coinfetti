@@ -1,0 +1,72 @@
+.not-found {
+  box-sizing: border-box;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 24px 80px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+}
+
+.art {
+  position: relative;
+  flex: none;
+  width: min(300px, 70vw);
+  aspect-ratio: 1;
+}
+
+.art__coin {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  object-fit: cover;
+  border: var(--cf-border);
+  border-radius: 50%;
+  box-shadow: 10px 10px 0 var(--cf-line);
+  transform: rotate(-12deg);
+}
+
+.art__badge {
+  position: absolute;
+  right: -24px;
+  bottom: 10px;
+  padding: 8px 16px;
+  border: var(--cf-border);
+  border-radius: var(--cf-radius-button);
+  background: var(--cf-pink);
+  color: var(--cf-on-pastel);
+  box-shadow: var(--cf-shadow-md);
+  font-family: var(--cf-font-display);
+  font-size: 34px;
+  font-weight: 700;
+  transform: rotate(6deg);
+}
+
+.copy {
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(38px, 5vw, 56px);
+  letter-spacing: -1.5px;
+}
+
+p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--cf-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}

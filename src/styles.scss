@@ -1,0 +1,567 @@
+@use '@angular/material' as mat;
+
+:root {
+  color-scheme: light dark;
+
+  --cf-pink: #ffb8d9;
+  --cf-lavender: #cdb8ff;
+  --cf-mint: #a8f0c6;
+  --cf-butter: #ffe66d;
+  --cf-sky: #9fd8ff;
+  --cf-peach: #ffc9a3;
+
+  --cf-gold: #f2c94c;
+  --cf-silver: #d7dce3;
+  --cf-copper: #e8a87c;
+
+  --cf-on-pastel: #15131f;
+
+  --cf-bg: light-dark(#fff7ec, #17151f);
+  --cf-surface: light-dark(#ffffff, #221f2e);
+  --cf-input: light-dark(#fff7ec, #17151f);
+  --cf-text: light-dark(#15131f, #fff7ec);
+  --cf-text-muted: light-dark(#3a3648, #cfc8da);
+  --cf-line: light-dark(#15131f, #fff7ec);
+  --cf-skeleton: light-dark(#e8e1d3, #2e2a3b);
+  --cf-focus: light-dark(#5b3fd9, #b9a6ff);
+  --cf-error-border: light-dark(#b3123e, #ff6b8e);
+  --cf-error-text: light-dark(#8e0e31, #ffb3c4);
+  --cf-error-bg: light-dark(#ffe3ec, #3a1420);
+
+  --cf-radius-chip: 8px;
+  --cf-radius-control: 12px;
+  --cf-radius-button: 14px;
+  --cf-radius-card: 20px;
+  --cf-radius-pill: 999px;
+
+  --cf-shadow-sm: 3px 3px 0 var(--cf-line);
+  --cf-shadow-md: 5px 5px 0 var(--cf-line);
+  --cf-shadow-lg: 8px 8px 0 var(--cf-line);
+
+  --cf-border: 3px solid var(--cf-line);
+
+  --cf-font-body: Inter, system-ui, sans-serif;
+  --cf-font-display: 'Space Grotesk', Inter, system-ui, sans-serif;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$magenta-palette,
+        theme-type: color-scheme,
+      ),
+      typography: (
+        plain-family: (
+          Inter,
+          system-ui,
+          sans-serif,
+        ),
+        brand-family: (
+          'Space Grotesk',
+          Inter,
+          sans-serif,
+        ),
+        bold-weight: 700,
+        medium-weight: 600,
+        regular-weight: 400,
+      ),
+      density: 0,
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      surface: var(--cf-surface),
+      on-surface: var(--cf-text),
+      on-surface-variant: var(--cf-text-muted),
+      outline: var(--cf-line),
+      error: var(--cf-error-border),
+    )
+  );
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--cf-bg);
+  color: var(--cf-text);
+  font-family: var(--cf-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--cf-font-display);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+a {
+  color: var(--cf-text);
+}
+
+a:hover {
+  color: var(--cf-focus);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cf-focus);
+  outline-offset: 3px;
+}
+
+.material-symbols-rounded {
+  font-family: 'Material Symbols Rounded';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+.cf-border {
+  border: var(--cf-border);
+}
+
+.cf-shadow-sm {
+  box-shadow: var(--cf-shadow-sm);
+}
+
+.cf-shadow-md {
+  box-shadow: var(--cf-shadow-md);
+}
+
+.cf-shadow-lg {
+  box-shadow: var(--cf-shadow-lg);
+}
+
+.cf-card {
+  border: var(--cf-border);
+  border-radius: var(--cf-radius-card);
+  background: var(--cf-surface);
+  box-shadow: var(--cf-shadow-md);
+}
+
+.cf-card--interactive {
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+
+  &:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 10px 10px 0 var(--cf-line);
+  }
+}
+
+.cf-label {
+  font-weight: 700;
+}
+
+.cf-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.cf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border: 2px solid var(--cf-line);
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-surface);
+  color: var(--cf-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+$pastel-chips: ('gold', 'silver', 'copper', 'pink', 'lavender', 'mint', 'butter', 'sky', 'peach');
+
+@each $name in $pastel-chips {
+  .cf-chip--#{$name} {
+    border-color: var(--cf-on-pastel);
+    background: var(--cf-#{$name});
+    color: var(--cf-on-pastel);
+  }
+}
+
+.cf-chip--skeleton {
+  background: var(--cf-skeleton);
+}
+
+.cf-chip--error {
+  background: var(--cf-error-bg);
+}
+
+.cf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 22px;
+  box-sizing: border-box;
+  border: var(--cf-border);
+  border-radius: var(--cf-radius-button);
+  background: var(--cf-surface);
+  color: var(--cf-text);
+  box-shadow: var(--cf-shadow-md);
+  font: 700 16px/1.2 var(--cf-font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+
+  &:hover {
+    color: inherit;
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--cf-line);
+  }
+
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--cf-line);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    border-style: dashed;
+    border-color: var(--cf-text-muted);
+    background: var(--cf-skeleton);
+    color: var(--cf-text-muted);
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+  }
+}
+
+.cf-btn--primary {
+  background: var(--cf-butter);
+  color: var(--cf-on-pastel);
+
+  &:hover {
+    color: var(--cf-on-pastel);
+  }
+}
+
+.cf-btn--accent {
+  background: var(--cf-lavender);
+  color: var(--cf-on-pastel);
+
+  &:hover {
+    color: var(--cf-on-pastel);
+  }
+}
+
+.cf-btn--sm {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--cf-radius-control);
+  box-shadow: var(--cf-shadow-sm);
+  font-size: 15px;
+}
+
+.mat-mdc-button-base.cf-button {
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--cf-radius-button),
+      filled-container-height: 52px,
+      filled-horizontal-padding: 22px,
+      filled-label-text-font: var(--cf-font-body),
+      filled-label-text-size: 16px,
+      filled-label-text-weight: 700,
+      filled-label-text-tracking: 0,
+      filled-container-color: var(--cf-butter),
+      filled-label-text-color: var(--cf-on-pastel),
+      filled-state-layer-color: var(--cf-on-pastel),
+      filled-ripple-color: transparent,
+      filled-disabled-container-color: var(--cf-skeleton),
+      filled-disabled-label-text-color: var(--cf-text-muted),
+    )
+  );
+
+  border: var(--cf-border);
+  box-shadow: var(--cf-shadow-md);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+
+  &:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--cf-line);
+  }
+
+  &:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--cf-line);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--cf-focus);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    border-style: dashed;
+    border-color: var(--cf-text-muted);
+    box-shadow: none;
+  }
+}
+
+.mat-mdc-button-base.cf-button--accent {
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--cf-lavender),
+    )
+  );
+}
+
+.mat-mdc-button-base.cf-button--secondary {
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--cf-surface),
+      filled-label-text-color: var(--cf-text),
+      filled-state-layer-color: var(--cf-text),
+    )
+  );
+}
+
+.mat-mdc-button-base.cf-icon-button {
+  @include mat.icon-button-overrides(
+    (
+      icon-color: var(--cf-text),
+      state-layer-size: 38px,
+      container-shape: calc(var(--cf-radius-control) - 3px),
+    )
+  );
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: var(--cf-border);
+  border-radius: var(--cf-radius-control);
+  background: var(--cf-surface);
+  box-shadow: var(--cf-shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:focus-visible {
+    outline: 3px solid var(--cf-focus);
+    outline-offset: 3px;
+  }
+}
+
+.mat-mdc-form-field.cf-field {
+  width: 100%;
+
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: var(--cf-radius-button),
+      outlined-outline-width: 3px,
+      outlined-focus-outline-width: 3px,
+      outlined-outline-color: var(--cf-line),
+      outlined-hover-outline-color: var(--cf-line),
+      outlined-focus-outline-color: var(--cf-line),
+      outlined-error-outline-color: var(--cf-error-border),
+      outlined-error-hover-outline-color: var(--cf-error-border),
+      outlined-error-focus-outline-color: var(--cf-error-border),
+      outlined-input-text-color: var(--cf-text),
+      outlined-input-text-placeholder-color: var(--cf-text-muted),
+      outlined-caret-color: var(--cf-focus),
+      container-height: 50px,
+      container-vertical-padding: 13px,
+      container-text-font: var(--cf-font-body),
+      container-text-size: 16px,
+      container-text-weight: 500,
+      error-text-color: var(--cf-error-text),
+      subscript-text-size: 13px,
+      subscript-text-weight: 600,
+    )
+  );
+
+  .mat-mdc-text-field-wrapper {
+    border-radius: var(--cf-radius-button);
+    background: var(--cf-input);
+  }
+
+  .mat-mdc-form-field-error-wrapper,
+  .mat-mdc-form-field-hint-wrapper {
+    padding: 4px 0 0;
+  }
+
+  &.mat-focused .mat-mdc-text-field-wrapper {
+    background: var(--cf-surface);
+    outline: 3px solid var(--cf-focus);
+    outline-offset: 3px;
+  }
+
+  &.mat-form-field-invalid .mat-mdc-text-field-wrapper {
+    background: var(--cf-error-bg);
+    box-shadow: 4px 4px 0 var(--cf-error-border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-card--interactive,
+  .cf-btn,
+  .mat-mdc-button-base.cf-button {
+    transition: none;
+
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+.mat-mdc-menu-panel.cf-menu {
+  @include mat.menu-overrides(
+    (
+      container-shape: var(--cf-radius-card),
+      container-color: var(--cf-surface),
+      container-elevation-shadow: var(--cf-shadow-md),
+      item-label-text-color: var(--cf-text),
+      item-label-text-font: var(--cf-font-body),
+      item-label-text-weight: 600,
+      item-label-text-size: 15px,
+    )
+  );
+
+  min-width: 220px;
+  margin-top: 8px;
+  border: var(--cf-border);
+
+  .mat-mdc-menu-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .mat-mdc-menu-item {
+    min-height: 44px;
+    border-radius: var(--cf-radius-control);
+
+    &:hover,
+    &.cdk-keyboard-focused,
+    &.cdk-program-focused {
+      background: var(--cf-lavender);
+      color: var(--cf-on-pastel);
+    }
+
+    &.cdk-keyboard-focused {
+      outline: 3px solid var(--cf-focus);
+      outline-offset: -3px;
+    }
+  }
+
+  .cf-menu__danger {
+    border-top: 2px dashed var(--cf-line);
+    border-radius: 0 0 var(--cf-radius-control) var(--cf-radius-control);
+    color: var(--cf-error-text);
+  }
+}
+
+.cf-dialog {
+  @include mat.dialog-overrides(
+    (
+      container-color: var(--cf-surface),
+      container-shape: 24px,
+      container-max-width: 640px,
+    )
+  );
+
+  .mat-mdc-dialog-surface {
+    border: var(--cf-border);
+    box-shadow: 10px 10px 0 var(--cf-line);
+  }
+}
+
+.cf-table {
+  @include mat.table-overrides(
+    (
+      background-color: var(--cf-surface),
+      header-headline-color: var(--cf-text),
+      header-headline-font: var(--cf-font-body),
+      header-headline-weight: 700,
+      header-headline-size: 15px,
+      header-container-height: 56px,
+      row-item-label-text-color: var(--cf-text),
+      row-item-label-text-font: var(--cf-font-body),
+      row-item-label-text-size: 15px,
+      row-item-container-height: 72px,
+      row-item-outline-color: var(--cf-line),
+      row-item-outline-width: 2px,
+    )
+  );
+  @include mat.sort-overrides(
+    (
+      arrow-color: var(--cf-text),
+    )
+  );
+
+  .mat-mdc-header-row {
+    background: var(--cf-bg);
+  }
+
+  .mat-mdc-header-row .mat-mdc-header-cell {
+    border-bottom-width: 3px;
+  }
+
+  .mat-sort-header-container:focus-visible,
+  .mat-sort-header:focus-visible {
+    outline: 3px solid var(--cf-focus);
+    outline-offset: 3px;
+  }
+}
+
+.cf-paginator {
+  @include mat.paginator-overrides(
+    (
+      container-background-color: transparent,
+      container-text-color: var(--cf-text),
+      container-text-font: var(--cf-font-body),
+      container-text-size: 15px,
+      enabled-icon-color: var(--cf-text),
+      disabled-icon-color: var(--cf-text-muted),
+    )
+  );
+  @include mat.icon-button-overrides(
+    (
+      state-layer-size: 44px,
+    )
+  );
+
+  .mat-mdc-icon-button:focus-visible {
+    outline: 3px solid var(--cf-focus);
+    outline-offset: 2px;
+  }
+}
+
+.cf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

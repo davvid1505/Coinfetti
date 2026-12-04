@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.state {
+  margin: 0;
+  min-height: 200px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.state--error {
+  padding: 18px;
+  border-style: dashed;
+  color: var(--cf-error-text);
+  background: var(--cf-error-bg);
+  font-weight: 700;
+}
+
+.skeleton--media {
+  height: 230px;
+  background: var(--cf-skeleton);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  min-height: 720px;
+}
+
+.loading {
+  box-sizing: border-box;
+  max-width: 1180px;
+  min-height: 720px;
+  margin: 0 auto;
+  padding: 44px 24px;
+  font-weight: 600;
+  color: var(--cf-text-muted);
+}

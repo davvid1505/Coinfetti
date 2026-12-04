@@ -1,0 +1,35 @@
+<section class="gallery" aria-label="Zdjęcia monety">
+  <figure class="main">
+    <img
+      class="main__img"
+      [src]="images()[current().side]"
+      [alt]="title() + ', ' + current().label.toLowerCase()"
+      width="800"
+      height="800"
+      fetchpriority="high"
+    />
+    <figcaption class="main__label" aria-hidden="true">{{ current().label }}</figcaption>
+  </figure>
+
+  <div class="sides" role="group" aria-label="Strona monety">
+    @for (option of sides; track option.side) {
+      <button
+        class="side"
+        type="button"
+        [class.side--active]="option.side === side()"
+        [attr.aria-pressed]="option.side === side()"
+        (click)="side.set(option.side)"
+      >
+        <img
+          class="side__img"
+          [src]="images()[option.side]"
+          alt=""
+          width="56"
+          height="56"
+          loading="lazy"
+        />
+        <span>{{ option.label }}</span>
+      </button>
+    }
+  </div>
+</section>

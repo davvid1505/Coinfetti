@@ -1,0 +1,39 @@
+<ng-container [formGroup]="group">
+  <div class="field price">
+    <label class="cf-label" for="cf-listing-price">Cena (zł)</label>
+    <mat-form-field appearance="outline" class="cf-field" subscriptSizing="dynamic">
+      <input
+        matInput
+        id="cf-listing-price"
+        formControlName="price"
+        inputmode="decimal"
+        placeholder="Np. 1290"
+        autocomplete="off"
+      />
+      <mat-error>{{ errors().price }}</mat-error>
+    </mat-form-field>
+  </div>
+  <div class="field">
+    <label class="cf-label" for="cf-listing-description">Opis (opcjonalnie)</label>
+    <mat-form-field appearance="outline" class="cf-field" subscriptSizing="dynamic">
+      <textarea
+        matInput
+        id="cf-listing-description"
+        formControlName="description"
+        rows="3"
+        [attr.maxlength]="descriptionMax"
+        placeholder="Stan, historia, pochodzenie…"
+      ></textarea>
+      <mat-error>{{ errors().description }}</mat-error>
+    </mat-form-field>
+  </div>
+</ng-container>
+
+<dl class="summary">
+  @for (row of summary(); track row.label) {
+    <div class="summary__row">
+      <dt>{{ row.label }}</dt>
+      <dd>{{ row.value }}</dd>
+    </div>
+  }
+</dl>

@@ -1,0 +1,32 @@
+<section class="login" aria-labelledby="login-title">
+  <h1 id="login-title" class="title">Zaloguj się do Coinfetti</h1>
+  <p class="lead">Wybierz konto testowe. Rola konta określa, co możesz zobaczyć i zrobić.</p>
+
+  @if (auth.user(); as user) {
+    <p class="lead" role="status">Zalogowane konto: {{ user.username }}. Możesz je zmienić.</p>
+  }
+
+  <ul class="accounts">
+    @for (account of accounts; track account.username) {
+      <li class="accounts__item">
+        <button
+          class="account"
+          [class]="'account--' + account.role"
+          type="button"
+          (click)="signInAs(account.username)"
+        >
+          <span class="account__head">
+            <span class="account__avatar" aria-hidden="true">{{
+              account.username.charAt(0).toUpperCase()
+            }}</span>
+            <span class="account__name">Zaloguj jako {{ account.username }}</span>
+          </span>
+          <span class="account__role">Rola: {{ account.role }}</span>
+          <span class="account__cta" aria-hidden="true">Wejdź →</span>
+        </button>
+      </li>
+    }
+  </ul>
+
+  <a class="back" routerLink="/">← Wróć do katalogu</a>
+</section>

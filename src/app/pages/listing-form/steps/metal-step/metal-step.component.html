@@ -1,0 +1,75 @@
+<ng-container [formGroup]="group">
+  <div class="row">
+    <div class="field">
+      <span class="cf-label" id="cf-listing-metal-label">Metal</span>
+      <mat-form-field appearance="outline" class="cf-field" subscriptSizing="dynamic">
+        <mat-select aria-labelledby="cf-listing-metal-label" formControlName="metal">
+          @for (metal of metals; track metal.value) {
+            <mat-option [value]="metal.value">{{ metal.label }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>{{ errors().metal }}</mat-error>
+      </mat-form-field>
+    </div>
+    <div class="field">
+      <label class="cf-label" for="cf-listing-purity">Próba (‰)</label>
+      <mat-form-field appearance="outline" class="cf-field" subscriptSizing="dynamic">
+        <input
+          matInput
+          id="cf-listing-purity"
+          formControlName="purity"
+          inputmode="decimal"
+          placeholder="Np. 900"
+          autocomplete="off"
+        />
+        <mat-error>{{ errors().purity }}</mat-error>
+      </mat-form-field>
+    </div>
+    <div class="field">
+      <label class="cf-label" for="cf-listing-mass">Masa (g)</label>
+      <mat-form-field appearance="outline" class="cf-field" subscriptSizing="dynamic">
+        <input
+          matInput
+          id="cf-listing-mass"
+          formControlName="mass"
+          inputmode="decimal"
+          placeholder="Np. 3,49"
+          autocomplete="off"
+        />
+        <mat-error>{{ errors().mass }}</mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <p class="fine" aria-live="polite">
+    <span class="fine__label">Czysty kruszec (masa × próba)</span>
+    <span class="fine__value">{{ fineMetal() }}</span>
+  </p>
+
+  <fieldset
+    class="grades"
+    [attr.aria-describedby]="errors().grade ? 'cf-listing-grade-error' : null"
+  >
+    <legend class="grades__legend">
+      <span class="cf-label">Stan zachowania</span>
+      <app-grade-info selectable [grade]="selectedGrade()" (gradeSelected)="pickGrade($event)" />
+    </legend>
+    <div class="grades__list">
+      @for (grade of grades; track grade.code) {
+        <label class="grade" [class]="'grade--' + grade.color">
+          <input
+            class="grade__input"
+            type="radio"
+            name="grade"
+            formControlName="grade"
+            [value]="grade.code"
+          />
+          <span>{{ grade.code }} · {{ grade.short }}</span>
+        </label>
+      }
+    </div>
+    @if (errors().grade; as error) {
+      <p class="error" id="cf-listing-grade-error">{{ error }}</p>
+    }
+  </fieldset>
+</ng-container>

@@ -1,0 +1,16 @@
+@if (listing(); as listing) {
+  <app-coin-card
+    [listing]="listing"
+    [variant]="variant()"
+    [watched]="watched()"
+    (openRequested)="coinOpen.emit({ listingId: listing.id })"
+    (watchRequested)="coinWatched.emit({ listingId: listing.id, watched: !watched() })"
+  />
+} @else if (hasError()) {
+  <p class="state state--error cf-card" role="alert">Nie udało się wczytać monety.</p>
+} @else {
+  <div class="state cf-card" aria-busy="true">
+    <div class="skeleton skeleton--media"></div>
+    <span class="sr-only" role="status">Wczytywanie monety…</span>
+  </div>
+}

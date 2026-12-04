@@ -1,0 +1,22 @@
+<p class="cf-eyebrow label" id="cf-listing-preview-label">Podgląd na żywo</p>
+<article class="card cf-card" aria-labelledby="cf-listing-preview-label">
+  <div class="media">
+    @if (preview().image; as image) {
+      <img class="media__img" [src]="image" alt="" width="400" height="400" />
+    } @else {
+      <span class="media__empty">Tu pojawi się zdjęcie</span>
+    }
+  </div>
+  <div class="body">
+    <p class="title">{{ preview().title }}</p>
+    <p class="meta">{{ preview().meta }}</p>
+    <div class="footer">
+      @if (preview().grade; as grade) {
+        <span class="cf-chip">{{ grade }}</span>
+      }
+      @if (preview().price; as price) {
+        <span class="price">{{ price }}</span>
+      }
+    </div>
+  </div>
+</article>

@@ -1,0 +1,59 @@
+:host {
+  display: block;
+}
+
+.form {
+  color-scheme: light;
+  color: var(--cf-on-pastel);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field--amount {
+  flex: 1 1 200px;
+}
+
+.field--message {
+  flex: 2 1 240px;
+}
+
+.hint,
+.status {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status {
+  padding: 10px 14px;
+  border: 2px solid var(--cf-line);
+  border-radius: var(--cf-radius-control);
+}
+
+.status--ok {
+  background: var(--cf-mint);
+}
+
+.status--error {
+  border-color: var(--cf-error-border);
+  background: var(--cf-error-bg);
+  color: var(--cf-error-text);
+}
+
+.feedback:empty {
+  display: none;
+}

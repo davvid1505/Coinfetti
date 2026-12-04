@@ -1,0 +1,28 @@
+@if (isCard()) {
+  <div class="card" part="container">
+    <span class="eyebrow">Złoto · NBP</span>
+    @if (value(); as value) {
+      <span class="card__value" part="value">{{ value }} zł/g</span>
+      <span class="card__date">Kurs z {{ date() }}</span>
+    } @else if (store.isUnavailable()) {
+      <span class="card__error" role="status">Kurs niedostępny</span>
+      <button class="retry" type="button" (click)="store.retry()">Spróbuj ponownie</button>
+    } @else {
+      <span class="card__value card__value--empty" part="value">- zł/g</span>
+      <span class="sr-only" role="status">Wczytywanie kursu złota</span>
+    }
+  </div>
+} @else {
+  <p class="pill" part="container">
+    <span class="pill__au" [class.pill__au--empty]="!value()" aria-hidden="true">Au</span>
+    <span class="sr-only">Cena złota według NBP:</span>
+    @if (value(); as value) {
+      <span part="value">{{ value }} zł/g</span>
+    } @else {
+      <span part="value" aria-hidden="true">- zł/g</span>
+      <span class="sr-only" role="status">
+        {{ store.isUnavailable() ? 'kurs niedostępny' : 'wczytywanie' }}
+      </span>
+    }
+  </p>
+}

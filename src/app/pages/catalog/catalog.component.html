@@ -1,0 +1,49 @@
+<div class="page">
+  <section class="hero">
+    <div class="hero__copy">
+      <span class="hero__badge">Giełda monet kolekcjonerskich</span>
+      <h1 class="hero__title">Monety z historią.<br />Ceny bez tajemnic.</h1>
+      <p class="hero__lead">
+        Kupuj i wystawiaj monety kolekcjonerskie. Przy każdej złotej monecie od razu widzisz, ile
+        jest wart sam kruszec według kursu NBP.
+      </p>
+      <div class="hero__actions">
+        <a class="cf-btn cf-btn--accent" href="#katalog" (click)="scrollToCatalog($event)"
+          >Przeglądaj katalog</a
+        >
+        <a class="cf-btn" routerLink="/wystaw">Wystaw monetę</a>
+      </div>
+    </div>
+    <div class="hero__art">
+      <img
+        class="hero__coin hero__coin--left"
+        src="coins/coin-04.webp"
+        alt=""
+        width="400"
+        height="400"
+      />
+      <img
+        class="hero__coin hero__coin--right"
+        src="coins/coin-10.webp"
+        alt=""
+        width="400"
+        height="400"
+      />
+      <app-gold-ticker class="hero__ticker" variant="card" />
+    </div>
+  </section>
+
+  <section class="steps" aria-label="Jak to działa">
+    @for (step of steps; track step.title; let index = $index) {
+      <div class="step">
+        <span class="step__number" [class]="'step__number--' + step.color">{{ index + 1 }}</span>
+        <div>
+          <h2 class="step__title">{{ step.title }}</h2>
+          <p class="step__text">{{ step.text }}</p>
+        </div>
+      </div>
+    }
+  </section>
+
+  <app-catalog-list class="catalog" />
+</div>

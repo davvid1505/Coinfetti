@@ -1,0 +1,103 @@
+<section class="page" aria-labelledby="cf-listing-heading">
+  <header class="intro">
+    <h1 class="intro__title" id="cf-listing-heading">Wystaw monetę</h1>
+    <p class="intro__lead">Cztery krótkie kroki. Szkic zapisuje się automatycznie.</p>
+    @if (store.draftRestored() && !created()) {
+      <p class="draft" role="status">
+        Przywrócono zapisany szkic.
+        <button class="draft__reset" type="button" (click)="store.startOver()">
+          Zacznij od nowa
+        </button>
+      </p>
+    }
+  </header>
+
+  <ol class="steps" aria-label="Kroki formularza">
+    @for (step of steps; track step.id; let index = $index) {
+      @let current = index === store.step() && !created();
+      @let done = !!created() || (store.completed()[index] && index < store.step());
+      <li>
+        <button
+          class="step"
+          type="button"
+          [class.step--current]="current"
+          [class.step--done]="done"
+          [attr.aria-current]="current ? 'step' : null"
+          [disabled]="!!created() || !store.canOpen(index)"
+          (click)="goTo(index)"
+        >
+          <span class="step__number" aria-hidden="true">
+            @if (done) {
+              <mat-icon>check</mat-icon>
+            } @else {
+              {{ index + 1 }}
+            }
+          </span>
+          <span>{{ step.label }}</span>
+          @if (done) {
+            <span class="sr-only">(ukończony)</span>
+          }
+        </button>
+      </li>
+    }
+  </ol>
+
+  <div class="layout">
+    @if (created(); as listing) {
+      <div class="panel panel--done cf-card" role="status">
+        <h2 class="panel__title" tabindex="-1" #stepHeading>Oferta opublikowana</h2>
+        <p>„{{ listing.title }}” jest już w katalogu.</p>
+        <div class="actions">
+          <a class="cf-btn cf-btn--primary" [routerLink]="listingPath(listing.id)">Zobacz monetę</a>
+          <button class="cf-btn" type="button" (click)="store.startOver()">Wystaw kolejną</button>
+        </div>
+      </div>
+    } @else {
+      <form class="panel cf-card" novalidate [formGroup]="store.form" (ngSubmit)="next()">
+        <h2 class="panel__title" tabindex="-1" #stepHeading>{{ store.currentStep().title }}</h2>
+
+        @switch (store.currentStep().id) {
+          @case ('basics') {
+            <app-basics-step />
+          }
+          @case ('metal') {
+            <app-metal-step />
+          }
+          @case ('photos') {
+            <app-photos-step />
+          }
+          @case ('price') {
+            <app-price-step />
+          }
+        }
+
+        @if (failure(); as message) {
+          <p class="failure" role="alert">{{ message }}</p>
+        }
+
+        <div class="actions">
+          <button
+            class="cf-btn"
+            type="button"
+            [disabled]="store.step() === 0"
+            (click)="store.back()"
+          >
+            <mat-icon>arrow_back</mat-icon> Wstecz
+          </button>
+          <button class="cf-btn cf-btn--primary" type="submit" [disabled]="sending()">
+            @if (store.isLastStep()) {
+              {{ sending() ? 'Publikowanie…' : 'Opublikuj ofertę' }}
+            } @else {
+              Dalej <mat-icon>arrow_forward</mat-icon>
+            }
+          </button>
+        </div>
+      </form>
+    }
+
+    <aside class="aside" aria-label="Podgląd oferty">
+      <app-listing-preview />
+      <p class="tip">Nie wiesz, jaki stan wybrać? Kliknij złotą monetkę przy „Stan zachowania”.</p>
+    </aside>
+  </div>
+</section>

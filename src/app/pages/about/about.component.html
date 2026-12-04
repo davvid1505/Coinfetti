@@ -1,0 +1,44 @@
+<article class="about">
+  <span class="cf-chip cf-chip--mint badge">Frontend Academy 2026</span>
+  <h1>O projekcie</h1>
+  <p class="lead">
+    Coinfetti to giełda monet kolekcjonerskich zbudowana jako projekt końcowy Frontend Academy 2026.
+    Monety, kraje i sprzedawcy są fikcyjni, kurs złota pochodzi z API NBP.
+  </p>
+
+  <section class="cf-card section" aria-labelledby="about-architecture">
+    <h2 id="about-architecture">Architektura</h2>
+    <ul>
+      <li>
+        Jedna aplikacja Angular (standalone, signals) z routingiem i leniwie ładowanymi stronami.
+        Stan trzymają serwisy i store'y na signals.
+      </li>
+      <li>
+        Statyczne strony (ta strona i 404) są prerenderowane (SSG) razem z meta SEO, reszta
+        renderuje się po stronie klienta.
+      </li>
+      <li>
+        Backend to json-server z danymi w pliku JSON. Logowanie to wybór konta testowego: jeden
+        admin i dwóch userów, a rola określa uprawnienia.
+      </li>
+      <li>
+        Ticker złota i karta monety działają też poza Angularem jako Web Components (Angular
+        Elements) - <a href="embed-demo/index.html">zobacz widgety na czystym HTML</a>.
+      </li>
+    </ul>
+  </section>
+
+  <section class="cf-card section" aria-labelledby="about-stack">
+    <h2 id="about-stack">Technologie</h2>
+    <ul class="chips">
+      <li class="cf-chip cf-chip--lavender">Angular</li>
+      <li class="cf-chip cf-chip--pink">Angular Elements</li>
+      <li class="cf-chip cf-chip--sky">Angular Material M3</li>
+      <li class="cf-chip cf-chip--butter">Signals</li>
+      <li class="cf-chip cf-chip--mint">json-server</li>
+      <li class="cf-chip cf-chip--gold">API NBP</li>
+    </ul>
+  </section>
+
+  <a class="cf-btn cf-btn--primary" routerLink="/">Przejdź do katalogu</a>
+</article>

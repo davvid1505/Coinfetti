@@ -1,0 +1,59 @@
+<ng-container [formGroup]="group">
+  <div class="field">
+    <label class="cf-label" for="cf-listing-title">Nazwa monety</label>
+    <mat-form-field appearance="outline" class="cf-field" subscriptSizing="dynamic">
+      <input
+        matInput
+        id="cf-listing-title"
+        formControlName="title"
+        placeholder="Np. 1 Dukat „Słońce”"
+        autocomplete="off"
+      />
+      <mat-error>{{ errors().title }}</mat-error>
+    </mat-form-field>
+  </div>
+  <div class="row">
+    <div class="field">
+      <span class="cf-label" id="cf-listing-country-label">Kraj</span>
+      <mat-form-field appearance="outline" class="cf-field" subscriptSizing="dynamic">
+        <mat-select
+          aria-labelledby="cf-listing-country-label"
+          formControlName="country"
+          placeholder="Wybierz kraj"
+        >
+          @for (country of countries; track country) {
+            <mat-option [value]="country">{{ country }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>{{ errors().country }}</mat-error>
+      </mat-form-field>
+    </div>
+    <div class="field">
+      <label class="cf-label" for="cf-listing-year">Rok emisji</label>
+      <mat-form-field appearance="outline" class="cf-field" subscriptSizing="dynamic">
+        <input
+          matInput
+          id="cf-listing-year"
+          formControlName="year"
+          inputmode="numeric"
+          placeholder="Np. 1925"
+          autocomplete="off"
+        />
+        <mat-error>{{ errors().year }}</mat-error>
+      </mat-form-field>
+    </div>
+    <div class="field">
+      <label class="cf-label" for="cf-listing-denomination">Nominał</label>
+      <mat-form-field appearance="outline" class="cf-field" subscriptSizing="dynamic">
+        <input
+          matInput
+          id="cf-listing-denomination"
+          formControlName="denomination"
+          placeholder="Np. 1 dukat"
+          autocomplete="off"
+        />
+        <mat-error>{{ errors().denomination }}</mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+</ng-container>

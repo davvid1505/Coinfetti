@@ -1,0 +1,59 @@
+@use '../step';
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.photo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.photo__img,
+.photo__empty {
+  width: 100%;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: var(--cf-border);
+  border-radius: var(--cf-radius-card);
+}
+
+.photo__img {
+  display: block;
+  height: auto;
+  object-fit: cover;
+}
+
+.photo__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-style: dashed;
+  background: var(--cf-skeleton);
+  color: var(--cf-text);
+  font-weight: 700;
+}
+
+.photo__empty mat-icon {
+  width: 40px;
+  height: 40px;
+  font-size: 40px;
+}
+
+.photo__caption {
+  font-weight: 700;
+  text-align: center;
+}
+
+.roll {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}

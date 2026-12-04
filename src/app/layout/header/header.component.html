@@ -1,0 +1,71 @@
+<header class="header">
+  <a class="brand" routerLink="/">
+    <img class="brand__logo" src="coins/coin-19.webp" alt="" width="46" height="46" />
+    <span class="brand__name">Coinfetti</span>
+  </a>
+
+  <nav class="nav" aria-label="Główna nawigacja">
+    <ul class="nav__list">
+      @for (item of navItems(); track item.path) {
+        <li>
+          <a
+            class="nav__link"
+            [class]="'nav__link--' + item.color"
+            [class.nav__link--active]="isActive(item.path)"
+            [attr.aria-current]="isActive(item.path) ? 'page' : null"
+            [routerLink]="item.path"
+            >{{ item.label }}</a
+          >
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <div class="tools">
+    <app-gold-ticker variant="pill" />
+    <button
+      matIconButton
+      class="cf-icon-button"
+      type="button"
+      aria-label="Tryb ciemny"
+      [attr.aria-pressed]="themeStore.isDark()"
+      (click)="themeStore.toggle()"
+    >
+      <mat-icon>{{ themeStore.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    </button>
+    @if (auth.user(); as user) {
+      <button
+        class="user-button"
+        [class.user-button--admin]="auth.isAdmin()"
+        type="button"
+        [matMenuTriggerFor]="userMenu"
+      >
+        <span class="user-button__avatar" aria-hidden="true">{{
+          user.username.charAt(0).toUpperCase()
+        }}</span>
+        <span class="cf-sr-only">Menu użytkownika: </span>
+        <span>{{ user.username }}</span>
+        <mat-icon class="user-button__chevron" aria-hidden="true">expand_more</mat-icon>
+      </button>
+      <mat-menu
+        #userMenu="matMenu"
+        class="cf-menu"
+        xPosition="before"
+        aria-label="Menu użytkownika"
+      >
+        @for (item of userMenuItems; track item.tab) {
+          <a mat-menu-item routerLink="/obserwowane" [queryParams]="{ zakladka: item.tab }">{{
+            item.label
+          }}</a>
+        }
+        <button mat-menu-item class="cf-menu__danger" type="button" (click)="logout()">
+          Wyloguj
+        </button>
+      </mat-menu>
+    } @else {
+      <button class="cf-btn cf-btn--primary cf-btn--sm" type="button" (click)="login()">
+        Zaloguj
+      </button>
+    }
+  </div>
+</header>

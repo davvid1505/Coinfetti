@@ -1,0 +1,30 @@
+@use '../step';
+
+.price {
+  max-width: 320px;
+}
+
+.summary {
+  margin: 0;
+  padding: 16px 20px;
+  border: var(--cf-border);
+  border-radius: var(--cf-radius-button);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

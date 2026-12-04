@@ -1,0 +1,37 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+}
+
+.text {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--cf-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.danger {
+  border-color: var(--cf-error-border);
+  background: var(--cf-error-bg);
+  color: var(--cf-error-text);
+  box-shadow: 5px 5px 0 var(--cf-error-border);
+}
+
+.danger:hover {
+  color: var(--cf-error-text);
+  box-shadow: 7px 7px 0 var(--cf-error-border);
+}

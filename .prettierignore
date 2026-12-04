@@ -1,0 +1,7 @@
+dist/
+out-tsc/
+.angular/
+node_modules/
+public/
+backend/db.json
+package-lock.json

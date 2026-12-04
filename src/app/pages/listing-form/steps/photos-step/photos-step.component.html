@@ -1,0 +1,38 @@
+<div class="photos">
+  @for (slot of slots(); track slot.label) {
+    <figure class="photo">
+      @if (slot.src) {
+        <img class="photo__img" [src]="slot.src" [alt]="slot.alt" width="400" height="400" />
+      } @else {
+        <div class="photo__empty">
+          <mat-icon>photo_camera</mat-icon>
+          <span>Brak zdjęcia</span>
+        </div>
+      }
+      <figcaption class="photo__caption">{{ slot.label }}</figcaption>
+    </figure>
+  }
+</div>
+
+<div class="roll">
+  <button
+    class="cf-btn cf-btn--accent"
+    type="button"
+    data-step-focus
+    [disabled]="store.imagesLoading()"
+    (click)="store.rollImages()"
+  >
+    <mat-icon>casino</mat-icon>
+    {{ hasPhotos() ? 'Losuj ponownie' : 'Dodaj zdjęcia (demo)' }}
+  </button>
+  <p class="hint" role="status">
+    @if (store.imagesLoading()) {
+      Losowanie zdjęć…
+    } @else {
+      Wersja demo: zamiast uploadu zdjęcia losują się z galerii 20 monet.
+    }
+  </p>
+</div>
+@if (error(); as error) {
+  <p class="error" role="alert">{{ error }}</p>
+}

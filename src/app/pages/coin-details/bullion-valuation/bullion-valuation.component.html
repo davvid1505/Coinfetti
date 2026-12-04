@@ -1,0 +1,48 @@
+@if (!isGold()) {
+  <section class="box" [class]="'box--' + metal().color" aria-labelledby="cf-bullion-title">
+    <h2 class="title" id="cf-bullion-title">Zawartość kruszcu</h2>
+    <dl class="tiles tiles--single">
+      <div class="tile">
+        <dt class="tile__label">{{ metal().fineLabel }}</dt>
+        <dd class="tile__value">{{ fineMass() }}</dd>
+      </div>
+    </dl>
+    <p class="note">
+      NBP publikuje tylko cenę złota, więc dla srebra i miedzi pokazujemy samą masę kruszcu.
+    </p>
+  </section>
+} @else if (goldStore.isUnavailable()) {
+  <section class="box box--unavailable" aria-labelledby="cf-bullion-title">
+    <h2 class="title" id="cf-bullion-title">Wycena kruszcu</h2>
+    <p class="note note--strong" role="status">Kurs niedostępny. Reszta strony działa normalnie.</p>
+    <button class="cf-btn cf-btn--sm retry" type="button" (click)="goldStore.retry()">
+      Spróbuj ponownie
+    </button>
+  </section>
+} @else {
+  <section class="box box--mint" aria-labelledby="cf-bullion-title" [attr.aria-busy]="!valuation()">
+    <h2 class="title" id="cf-bullion-title">Wycena kruszcu</h2>
+    <dl class="tiles">
+      <div class="tile">
+        <dt class="tile__label">{{ metal().fineLabel }}</dt>
+        <dd class="tile__value">{{ fineMass() }}</dd>
+      </div>
+      <div class="tile">
+        <dt class="tile__label">Kurs NBP</dt>
+        <dd class="tile__value">{{ valuation()?.rate ?? '- zł/g' }}</dd>
+      </div>
+      <div class="tile tile--accent">
+        <dt class="tile__label">Wartość metalu</dt>
+        <dd class="tile__value">{{ valuation()?.value ?? '- zł' }}</dd>
+      </div>
+    </dl>
+    @if (valuation(); as valuation) {
+      <p class="note">
+        Premia kolekcjonerska = cena oferty − wartość metalu = {{ valuation.premium }}. Kurs z API
+        NBP z {{ valuation.date }}.
+      </p>
+    } @else {
+      <p class="note" role="status">Wczytywanie kursu NBP…</p>
+    }
+  </section>
+}

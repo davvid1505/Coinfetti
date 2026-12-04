@@ -1,0 +1,48 @@
+<article class="card cf-card cf-card--interactive" [class.card--compact]="isCompact()">
+  <div class="media">
+    <img
+      class="media__img"
+      [src]="listing().images.obverse"
+      [alt]="'Moneta ' + listing().title"
+      width="400"
+      height="400"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="media__badge">{{ metalName() }}</span>
+    @if (!isCompact()) {
+      <button
+        class="watch"
+        type="button"
+        [attr.aria-pressed]="watched()"
+        [attr.aria-label]="watchLabel()"
+        (click)="watchRequested.emit()"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            class="watch__heart"
+            [class.watch__heart--on]="watched()"
+            d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"
+          />
+        </svg>
+      </button>
+    }
+  </div>
+
+  <div class="body">
+    <h3 class="title">
+      <a class="title__link" [href]="href()" (click)="open($event)">{{ listing().title }}</a>
+    </h3>
+    <p class="meta">{{ meta() }}</p>
+    <ul class="tags" aria-label="Stan i kruszec">
+      <li class="tag">{{ grade() }}</li>
+      <li class="tag">{{ fineMetal() }}</li>
+    </ul>
+    <div class="footer">
+      <p class="price"><span class="sr-only">Cena: </span>{{ price() }}</p>
+      <a class="details" [href]="href()" tabindex="-1" aria-hidden="true" (click)="open($event)"
+        >Szczegóły →</a
+      >
+    </div>
+  </div>
+</article>
